@@ -1,0 +1,10 @@
+:root {
+  --pallid-rose: rgb(244, 223, 219);
+  --strawflower: rgb(221, 190, 184);
+  --creamed-caramel: rgb(183, 152, 146);
+  --creamed-caramel-light: rgba(183, 152, 146, 0.3);
+  --pretty-puce: rgb(121, 100, 101);
+  --black-onyx: rgb(44, 39, 44);
+
+  --contentbegrenzung: clamp(16px, calc(-21.676px + 10.047vw), 123px);
+}

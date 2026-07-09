@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fotogram</title>
+
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/fonts.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.svg" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body id="content-start">
+    <header>
+      <div class="header-wrapper">
+        <a href="#content-start">
+          <img
+            class="logo-fotogram"
+            src="./assets/logo-fotogram.svg"
+            alt="Fotogram Logo"
+          />
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <h1>Your personal photo album</h1>
+
+      <section id="photo-container"></section>
+    </main>
+
+    <footer>
+      <div class="footer-wrapper">
+        <img
+          class="logo-da"
+          src="./assets/logo-da.svg"
+          alt="Developer Akademie Logo"
+        />
+        <p class="copyright">© 2026 Anastasia Roberz</p>
+      </div>
+    </footer>
+
+    <dialog
+      id="myDialog"
+      aria-labelledby="dialog-title"
+      onClick="closeDialog()"
+      onclose="this.classList.remove('opened')"
+      onkeydown="keyboardNavigation(event)"
+    >
+      <div class="dialog-content" onClick="bubblingProtection(event)">
+        <section class="name-wrapper">
+          <h2 class="photo-title" id="dialog-title"></h2>
+          <button class="icon-close" onclick="closeDialog()">
+            <img src="./assets/icon-close.svg" aria-label="Dialog schließen" />
+          </button>
+        </section>
+
+        <section class="photo" id="photo"></section>
+
+        <section class="navigation">
+          <button
+            class="arrow previous"
+            id="arrow-previous"
+            onclick="previousPhoto()"
+          >
+            <svg class="svg-arrow">
+              <use href="./assets/icons.svg#icon-arrow"></use>
+            </svg>
+          </button>
+
+          <p id="photo-number"></p>
+
+          <button
+            class="arrow next"
+            id="arrow-next"
+            autofocus
+            onclick="nextPhoto()"
+          >
+            <svg class="svg-arrow">
+              <use href="./assets/icons.svg#icon-arrow"></use>
+            </svg>
+          </button>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>

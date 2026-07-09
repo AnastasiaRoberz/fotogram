@@ -1,0 +1,12 @@
+@media screen and (max-width: 768px) {
+  dialog .dialog-content .name-wrapper {
+    height: fit-content;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    .icon-close {
+      order: -1;
+      align-self: flex-end;
+    }
+  }
+}
