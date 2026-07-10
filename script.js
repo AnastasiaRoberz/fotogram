@@ -1,62 +1,3 @@
-const photosArray = [
-  {
-    name: "artisticoperations-giraffe-6931714_1920.jpg",
-    alt: "eine Giraffe in Nahaufnahme",
-  },
-  {
-    name: "artisticoperations-lane-4677628_1920.jpg",
-    alt: "Aufnahme von Hochhäusern",
-  },
-  {
-    name: "artisticoperations-lemur-6830492_1920.jpg",
-    alt: "ein Lemur sitzt auf Felsen",
-  },
-  {
-    name: "artisticoperations-ox-6931801_1920.jpg",
-    alt: "ein Ochse liegt zwischen Bäumen",
-  },
-  {
-    name: "iemlee-butterfly-5469569_1920.jpg",
-    alt: "ein Schmetterling sitzt auf einer Blume",
-  },
-  {
-    name: "iemlee-dragonfly-5406288_1920.jpg",
-    alt: "eine Libelle im Flug",
-  },
-  {
-    name: "ralf1403-photography-8486085_1920.jpg",
-    alt: "ein Schwarz-Weiß-Bild einer Fotokamera",
-  },
-  {
-    name: "Photo2.jpg",
-    alt: "ein schneebedeckter Baum",
-  },
-  {
-    name: "Photo5.jpg",
-    alt: "zwei kahle Bäume, im Hintergrund Berge und ein bunter Himmel",
-  },
-  {
-    name: "Photo4.jpg",
-    alt: "Hohenzollernbrücke",
-  },
-  {
-    name: "Photo1.jpg",
-    alt: "Bergspitzen über Wolken",
-  },
-  {
-    name: "loggawiggler-soap-bubble-522898_1920.jpg",
-    alt: "große Seifenblase",
-  },
-  {
-    name: "kalhh-lighthouse-1227177_1920.jpg",
-    alt: "ein Leuchtturm umgeben von Wasser",
-  },
-  {
-    name: "iemlee-snail-5371526_1920.jpg",
-    alt: "ein Schneckenhaus",
-  },
-];
-
 const dialogRef = document.getElementById("myDialog");
 
 function renderPhotos() {
@@ -80,11 +21,30 @@ function showPhoto(i) {
 
 function countPhoto(i) {
   const numberRef = document.getElementById("photo-number");
+  const btnPrevious = document.getElementById("arrow-previous");
+  const btnNext = document.getElementById("arrow-next");
+  const index = i + 1;
+
   numberRef.innerText = `${i + 1} / ${photosArray.length}`;
+
+  console.log(index);
+
+  if (index === photosArray.length) {
+    btnNext.classList.add("hidden");
+  } else {
+    btnNext.classList.remove("hidden");
+  }
+
+  if (index === 1) {
+    btnPrevious.classList.add("hidden");
+  } else {
+    btnPrevious.classList.remove("hidden");
+  }
 }
 
 function previousPhoto() {
   const id = document.querySelector("#photo img").id;
+
   if (id > 0) {
     openDialog(id - 1);
   }
@@ -93,6 +53,7 @@ function previousPhoto() {
 function nextPhoto() {
   const index = document.querySelector("#photo img").id;
   const id = Number(index);
+
   if (id < photosArray.length - 1) {
     openDialog(id + 1);
   }
@@ -136,18 +97,3 @@ function bubblingProtection(event) {
 }
 
 renderPhotos();
-
-function getThumbnailsTemplate(i) {
-  return `
-        <button class="thumbnail-button" onclick="openDialog(${i})">
-         <img class="photo-thumbnail" src="./assets/photos/${photosArray[i].name}" 
-         alt="${photosArray[i].alt}" aria-haspopup="dialog" aria-controls="myDialog">
-        </button>
-    `;
-}
-
-function photosTemplate(i) {
-  return `
-        <img src="./assets/photos/${photosArray[i].name}" id="${i}" alt="">
-    `;
-}

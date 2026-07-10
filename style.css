@@ -204,6 +204,11 @@ dialog.opened {
       width: 24px;
     }
   }
+
+  .navigation .hidden {
+    fill: none;
+    background-color: transparent;
+  }
 }
 
 dialog.opened::backdrop {
